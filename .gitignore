@@ -9,3 +9,4 @@ __pycache__/
 # Personal VS Code files
 *.code-workspace
 .vscode/
+notebooks/01-data_exploration.ipynb
