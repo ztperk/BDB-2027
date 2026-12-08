@@ -1,5 +1,4 @@
-# BDB-2027
-Big Data Bowl 2027: The Break Point: Combine to the NFL
+# The Break Point: Combine to the NFL
 
 # Project Overview 
 This year's Kaggle Big Data Bowl competition challenges teams to identify key analytical insights from NFL tracking data to uncover patterns and relationships that may not have been obvious through traditional analysis. Our project focuses specifically on wide receivers and their NFL Combine performance.
