@@ -53,7 +53,7 @@ BDB-2027/
 └── README.md
 ```
 
-Contributors: Zach Perkins, Daniel Vazquez, Jordyn Woodling 
+# Contributors: Zach Perkins, Daniel Vazquez, Jordyn Woodling 
 
 # Python Libraries: 
 Python
