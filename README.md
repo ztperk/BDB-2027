@@ -32,6 +32,8 @@ Our project explores the relationship between combine performance and in-game tr
 - Models
 
 # Repository Structure 
+
+```text
 BDB-2027/
 │
 ├── data/
@@ -39,19 +41,21 @@ BDB-2027/
 │   ├── combine_tracking.csv
 │   ├── combine_results.csv
 │   ├── games.csv
-│   ├── player_sucess.csv
-|   
+│   ├── game_tracking_2023.csv
+│   ├── game_tracking_2024.csv
+│   ├── game_tracking_2025.csv
+│   ├── player_play.csv
+│   └── player_sucess.csv
+│
 ├── notebooks/
-│
 ├── scripts/
-│
 ├── figures/
-│
 └── README.md
+```
 
 Contributors: Zach Perkins, Daniel Vazquez, Jordyn Woodling 
 
-# Python Libraries 
+Python Libraries 
 Python
 Pandas
 NumPy
