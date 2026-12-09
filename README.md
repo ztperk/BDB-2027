@@ -2,9 +2,9 @@
 
 ## Project Overview
 
-This project examines whether NFL Combine measurements and movement skills carry over to wide receiver performance in NFL games. Using Combine results, tracking data, and NFL play data, the project analyzes wide receivers from the 2023 to 2025 draft classes.
+This project examines whether NFL Combine measurement and movement skills carry over to wide receiver performance in NFL games. Using Combine results, tracking data, and NFL play data, the project analyzes wide receivers from the 2023 to 2025 draft classes.
 
-The analysis uses Python, statistical modeling, and data visualization to examine receiver movement, speed, route characteristics, and separation.
+The analysis uses Python, statistical modeling, and data visualization to examine various receiver data like: movement, speed, route running, and separation.
 
 ## Repository Structure
 
@@ -26,7 +26,7 @@ The project uses the following data sources:
 
 - **NFL Combine results** 
 - **NFL Combine tracking** 
-- **NFL regular-season tracking from seasons 2023, 2024, 2025**
+- **NFL regular season tracking from seasons 2023, 2024, 2025**
 
 The analysis focuses on 106 total wide receivers. 
 
