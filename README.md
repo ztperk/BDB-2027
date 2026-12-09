@@ -24,8 +24,8 @@ The repository contains the following Jupyter notebooks:
 
 The project uses the following data sources:
 
-- **NFL Combine results:** 
-- **NFL Combine tracking:** 
+- **NFL Combine results** 
+- **NFL Combine tracking** 
 - **NFL regular-season tracking from seasons 2023, 2024, 2025**
 
 The analysis focuses on 106 total wide receivers. 
