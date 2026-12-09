@@ -10,7 +10,7 @@ For the Combine to be useful in predicting NFL success, two things need to happe
 
 *Figure 1. Two 2023 rookies with about 700 NFL routes each. Jalin Hyatt was the third-fastest receiver at the Combine and stayed faster on NFL GO routes, but Rashee Rice gained almost four times as many yards per route.*
 
-For the Big Data Bowl, we were provided with NFL Combine tracking data, which allowed us to examine the movements of wide receiver prospects during Combine drills. We narrowed the dataset to wide receivers from the 2023–2025 draft classes, giving us a total sample of 106 players. Using this sample, we test two links:
+For the Big Data Bowl, we were provided with NFL Combine tracking data, which allowed us to examine the movements of wide receiver prospects during Combine drills. We narrowed the dataset to wide receivers from the 2023 to 2025 draft classes, giving us a total sample of 106 players. Using this sample, we test two links:
 
 1. **Carry-over:** Which Combine measures, from stopwatch or tracking data, match the same receiver's movement in NFL games?
 2. **Winning:** Which movements in games actually create separation?
