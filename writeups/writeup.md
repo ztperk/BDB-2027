@@ -59,17 +59,17 @@ Our answer is a mismatch. **The Combine captures what a receiver *is* (fast, big
 
 *Figure 5. Combine weight and separation, before and after adjusting for the play situation.*
 
-**Movement skills don't carry over.** Every movement measure failed to meet the carry-over test (Table 1). For get-off, the Combine measure becomes reliable when roughly ten starts are averaged (0.60), and the NFL measure is also highly stable (0.94). However, the two measures do not match (r = −0.18). This suggests they are measuring two reliable but different skills: starting from a stance with no defender in front is not the same as releasing against a defender. The same difference appears in cutting. During the Combine's hard-cut drills, receivers come close to stopping, retaining only 25% of their speed. In NFL games, receivers tend to round their breaks, retaining 78% of their speed (Figure 6).
+**Movement skills don't carry over.** Every movement measure failed to meet the carry-over test (Table 2). For get-off, the Combine measure becomes reliable when roughly ten starts are averaged (0.60), and the NFL measure is also highly stable (0.94). However, the two measures do not match (r = −0.18). This suggests they are measuring two reliable but different skills: starting from a stance with no defender in front is not the same as releasing against a defender. The same difference appears in cutting. During the Combine's hard-cut drills, receivers come close to stopping, retaining only 25% of their speed. In NFL games, receivers tend to round their breaks, retaining 78% of their speed (Figure 6).
 
 ![Combine cut vs game cut](../outputs/combine_vs_game_route.gif)
 
 *Figure 6. Jalin Hyatt's Combine curl drill and an NFL IN route, each the rep closest to the typical speed kept: 24% at the Combine (typical 25%) and 78% in the game (typical 78%).*
 
-**The Combine doesn't run enough reps to measure breaks.** A single Combine rep turned out to be about as informative as a single NFL cut. In the mixed-effects model, the player accounted for only 5% of the variation in speed kept on one Combine cut and 4% on one NFL cut (Table 2). The difference is how many reps each setting provides. In NFL games, the typical receiver averages about 45 cuts, which is enough for speed kept to become a stable trait (0.66). At the Combine, he runs about six route drills, so his average remains noisy (0.26). Reaching a reliability of 0.7 would take roughly 40 Combine reps.
+**The Combine doesn't run enough reps to measure breaks.** A single Combine rep turned out to be about as informative as a single NFL cut. In the mixed-effects model, the player accounted for only 5% of the variation in speed kept on one Combine cut and 4% on one NFL cut (Table 1). The difference is how many reps each setting provides. In NFL games, the typical receiver averages about 45 cuts, which is enough for speed kept to become a stable trait (0.66). At the Combine, he runs about six route drills, so his average remains noisy (0.26). Reaching a reliability of 0.7 would take roughly 40 Combine reps.
 
 **The type of drill also matters.** On the three near-stop drills, the player effect was zero for every break measure, meaning a receiver's comeback told us nothing about his curl. Only the four rounded-break drills, which look more like NFL breaks, showed consistent differences between receivers (speed kept 0.13 per rep). These drills would reach a reliability of 0.7 in about 15 reps.
 
-**Table 2. How much one rep tells you (mixed-effects model).**
+**Table 1. How much one rep tells you (mixed-effects model).**
 
 | Break measure | Combine: one rep | Combine: average of ~6 reps | Combine reps for 0.7 | NFL: one cut | NFL: average of ~45 cuts |
 |---|---|---|---|---|---|
@@ -82,7 +82,7 @@ Our answer is a mismatch. **The Combine captures what a receiver *is* (fast, big
 
 We compared each receiver's plays to his own usual performance to see whether he gained more separation when he moved better than normal on a route. Initially, several movements appeared to improve separation. For example, getting off the line faster than usual was associated with an additional 0.18 yards of separation per standard deviation (p < 0.0001). Cleaner routes also appeared to help receivers get more open.
 
-**The defender's alignment explains those wins.** When a defender plays off, the receiver has more room to release (get-off vs. cushion, r = 0.29) and starts the route with more space. Each additional yard of cushion adds about 0.10 yards of separation at the throw. Once cushion and coverage are held fixed, **no receiver movement measure passes the winning test** (Table 1; Figure 7). The get-off effect drops to −0.02 (p = 0.30), while route precision changes direction (+0.03, p = 0.06). Top speed remains positive at +0.05 (p = 0.02), but still falls short of our significance threshold. The Second Burst was not associated with winning plays even before accounting for cushion and coverage (r = −0.04). Keeping more speed through the break than usual added only 0.02 yards of separation per standard deviation (p = 0.45).
+**The defender's alignment explains those wins.** When a defender plays off, the receiver has more room to release (get-off vs. cushion, r = 0.29) and starts the route with more space. Each additional yard of cushion adds about 0.10 yards of separation at the throw. Once cushion and coverage are held fixed, **no receiver movement measure passes the winning test** (Table 2; Figure 7). The get-off effect drops to −0.02 (p = 0.30), while route precision changes direction (+0.03, p = 0.06). Top speed remains positive at +0.05 (p = 0.02), but still falls short of our significance threshold. The Second Burst was not associated with winning plays even before accounting for cushion and coverage (r = −0.04). Keeping more speed through the break than usual added only 0.02 yards of separation per standard deviation (p = 0.45).
 
 **Habits don't win either.** Even if a single better-than-usual cut doesn't help, a receiver who consistently cuts well might still get more open. That was not the case. In the same mixed-effects model, receivers who usually keep more speed through their breaks were no more open than receivers who don't (−0.01 yards per standard deviation, p = 0.85). The same was true for entry speed and Second Burst (all p > 0.5), with cushion and coverage held fixed.
 
@@ -90,7 +90,7 @@ We compared each receiver's plays to his own usual performance to see whether he
 
 *Figure 7. Effect of moving better than one's own usual on separation, before and after holding cushion and coverage fixed.*
 
-**Table 1. Every measure, both links.**
+**Table 2. Every measure, both links.**
 
 | Measure | Combine reliability | Combine → NFL | Wins routes? (same WR, same route, cushion & coverage fixed) |
 |---|---|---|---|
