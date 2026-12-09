@@ -1,0 +1,12 @@
+# Data: too large for GitHub, and competition data shouldn't be redistributed
+data/
+
+# Python environment
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+
+# Personal VS Code files
+*.code-workspace
+.vscode/
+notebooks/01-data_exploration.ipynb
