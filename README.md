@@ -1,4 +1,4 @@
-# Big Data Bowl 2027: Wide Receiver Combine Analysis
+# Big Data Bowl 2027: Combine Analysis
 
 ## Project Overview
 
