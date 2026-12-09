@@ -1,6 +1,6 @@
 # The Second Burst: Measuring How Wide Receivers Come Out of Their Cuts
 
-*Subtitle (for the Kaggle subtitle field): Combine tracking can't measure a receiver's burst out of a cut from one rep, but NFL games can. We measure it on the field and ask which Combine traits predict it.*
+*Combine tracking can't measure a receiver's burst out of a cut from one rep, but NFL games can. We measure it on the field and ask which Combine traits predict it.*
 
 <!--
 WRITE-UP RULES: 2,000 words max (all sections combined), fewer than 10 figures + tables (the GIF counts).
@@ -14,7 +14,7 @@ A wide receiver rarely wins in a straight line. He wins at the break: he slows d
 
 ![The Second Burst](../outputs/intro_second_burst.gif)
 
-*Figure 1. Figure 1. Luke Mccafreys's OUT route (left) with his speed and acceleration drawn live (right). The red line marks the cut; the green band is the half-second Second Burst window.*
+*Figure 1. Luke Mccafreys's OUT route (left) with his speed and acceleration drawn live (right). The red line marks the cut; the green band is the half-second Second Burst window.*
 
 The Scouting Combine reduces movement to stopwatch times: the 40-yard dash for speed, and the 3-cone and short shuttle for change of direction. Since 2023, it has also tracked every prospect 10 times per second, including in receiver route drills. **Can that tracking data reveal how a receiver will come out of his cuts in the NFL, in ways the stopwatch cannot?**
 
