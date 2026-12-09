@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-This project examines whether NFL Combine measurements and movement skills carry over to wide receiver performance in NFL games. Using Combine results, tracking data, and NFL play data, the project analyzes wide receivers from the 2023–2025 draft classes.
+This project examines whether NFL Combine measurements and movement skills carry over to wide receiver performance in NFL games. Using Combine results, tracking data, and NFL play data, the project analyzes wide receivers from the 2023 to 2025 draft classes.
 
 The analysis uses Python, statistical modeling, and data visualization to examine receiver movement, speed, route characteristics, and separation.
 
@@ -17,8 +17,8 @@ The repository contains the following Jupyter notebooks:
 | `04_combine_to_nfl.ipynb` | Examines the relationship between Combine measurements and movement during NFL games. |
 | `05_intro_animation.ipynb` | Creates the introductory animation comparing Combine and NFL receiver movement. |
 | `06_figures.ipynb` | Produces figures used to present the analysis and results. |
-| `draft_year.ipynb` | Contains analysis organized by receiver draft year. |
-| `heatmap.ipynb` | Creates heatmap visualizations for the project. |
+| `draft_year.ipynb` | Contains analysis organized by receivers draft year. |
+| `heatmap.ipynb` | Creates heatmap visualizations to compare combine to NFL movement correlations. |
 
 ## Data
 
