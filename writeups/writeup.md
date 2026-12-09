@@ -1,39 +1,43 @@
-# The Second Burst: Measuring How Wide Receivers Come Out of Their Cuts
+# Carries Over, Doesn't Win: What Combine Tracking Can and Can't See in NFL Receivers
 
-*Combine tracking can't measure a receiver's burst out of a cut from one rep, but NFL games can. We measure it on the field and ask which Combine traits predict it.*
-
-<!--
-WRITE-UP RULES: 2,000 words max (all sections combined), fewer than 10 figures + tables (the GIF counts).
-Run `git pull` before editing. Figures are made by notebooks/06_figures.ipynb (Figure 1 by 05_intro_animation.ipynb).
--->
+*Combine tracking captures traits that carry into NFL games, such as speed and size. But those aren't what win routes, and the movement skills we tested don't carry over.*
 
 ## I. Introduction
 
-A wide receiver rarely wins in a straight line. He wins at the break: he slows down, plants, changes direction, and accelerates away before the defender can react. We call the speed he regains in the half-second after the cut the **Second Burst**.
+For the Combine to predict NFL success, two links must hold. First, what a receiver shows in Indianapolis has to **carry over** to how he moves in games. Second, what carries over has to **win routes**. A trait can fail at either link.
 
-![The Second Burst](../outputs/intro_second_burst.gif)
+![The Combine star vs the NFL star](../outputs/intro_combine_vs_nfl_star.gif)
 
-*Figure 1. Luke McCaffrey's OUT route (left) with his speed and acceleration drawn live (right). The red line marks the cut; the green band is the half-second Second Burst window.*
+*Figure 1. Two 2023 rookies with about 700 NFL routes each. Jalin Hyatt was the third-fastest receiver at the Combine and stayed faster on NFL GO routes, but Rashee Rice gained almost four times as many yards per route.*
 
-The Scouting Combine reduces movement to stopwatch times: the 40-yard dash for speed, and the 3-cone and short shuttle for change of direction. Since 2023, it has also tracked every prospect 10 times per second, including in receiver route drills. **Can that tracking data reveal how a receiver will come out of his cuts in the NFL, in ways the stopwatch cannot?**
+Since 2023, the Combine has tracked every prospect at 10 Hz, including in receiver route drills. We study the 106 wide receivers from the 2023–2025 draft classes and test each link in turn:
 
-We study the 106 wide receivers from the 2023–2025 draft classes and ask:
+1. **Carry-over:** which Combine measures, from stopwatch or tracking, match the same receiver's movement in NFL games?
+2. **Winning:** which movements in games actually create separation?
 
-1. Can the Second Burst be measured **reliably**?
-2. Which Combine measures **predict** a receiver's NFL Second Burst, and does tracking data add anything beyond traditional Combine results?
-3. Does the Second Burst relate to the **draft** and to **production**?
-
-The first question reshaped the project. From a single Combine rep, early acceleration is not reproducible: a receiver's two 40-yard dashes disagree completely (r ≈ 0), even though his top speed is consistent (r = 0.89). Averaged over dozens of NFL cuts, however, the Second Burst is a stable player trait (reliability 0.72). So we measure the Second Burst where it can be measured, **on the field**, and ask which Combine traits predict it.
+Our answer is a mismatch. **The Combine captures what a receiver *is* (fast, big), and those traits carry over, but they don't win routes. The movement skills we tested don't carry over from the Combine.** In our data, the defender's alignment explains separation better than anything the receiver does on his own.
 
 ## II. Data and Methods
 
-**Data.** We use all 106 receivers (76 drafted, 30 undrafted): their Combine results, their 10 Hz Combine tracking (40-yard dash and seven route drills), and their regular-season NFL tracking and play data from 2023–2025. NFL tracking covers only the rookies in the dataset, not defenders or the ball, so separation comes from the provided separation when the pass is thrown.
+**Data.** We use Combine results, Combine tracking (two 40-yard dashes and seven scripted route drills), and regular-season NFL tracking and play data from 2023–2025. NFL tracking covers only the rookie receivers, not defenders or the ball, so "winning" is measured with the provided **separation when the pass is thrown**.
 
-**Finding the cut.** We study IN and OUT routes, the two routes built around a single hard break (6,348 plays with a throw). We define the cut as the moment of the **biggest change in direction of travel**, comparing where the receiver was heading over the 0.8 seconds before each moment with the 0.8 seconds after, between the snap and half a second after the throw. A turn must reach 45°. Detecting cuts by direction rather than by a drop in speed matters: a speed-based rule throws out exactly the receivers who cut *without* slowing down. The finder located a cut on 90% of plays (5,702 cuts), and the turn went the expected way (IN toward the middle, OUT toward the sideline) on 94% of them.
+**Measures.** From tracking, we build one Combine and one NFL version of each movement:
 
-**Measures.** Around each cut we measure *entry speed*, *speed kept* (slowest speed ÷ entry speed), and the speed regained in the next 0.5 seconds. Raw regained speed mostly reflects how sharply the receiver cut, because a deeper slowdown leaves more room to accelerate. Our **Second Burst** therefore adjusts it for entry speed and slowest speed, leaving how hard the receiver re-accelerates compared with others who cut the same way. Each receiver's measures are averaged over his cuts, adjusted for his mix of IN and OUT routes. Sixty-one receivers have at least 20 cuts.
+- **Top speed:** fastest speed in the 40 (Combine) and on GO routes, snap to pass arrival (NFL).
+- **Get-off:** yards covered in the first 1.5 s after starting.
+- **Break:** on IN and OUT routes, the cut is the biggest change in travel direction. We measure speed kept through it, yards covered in the second after it, and the **Second Burst**, the speed regained in the next half-second, adjusted for entry and slowest speed.
+- **Route precision:** each route is redrawn from its start, rotated and mirrored so the middle of the field is on one side, and compared with the average path for that route.
 
-**Reliability.** A useful metric must describe the player, not the luck of a rep. We split each receiver's NFL cuts into two alternating halves and correlate the halves (Spearman-Brown corrected). For the Combine, we compare each receiver's two 40-yard dashes and two sets of route drills.
+**Reliability.** A measure must describe the player, not the luck of a rep. We correlate each receiver's two Combine 40s and two halves of his reps, Spearman-Brown corrected.
+
+**Two tests, rules set in advance.** Before looking at any result, we set pass/fail rules:
+
+- **Carry-over:** the Combine measure is reliable (≥ 0.5) and matches the NFL measure (r ≥ 0.25, p < 0.05).
+- **Winning:** we compare each receiver **with himself on the same route**. On plays where he moved faster or cleaner than his own usual, was he more open? This removes his size, quarterback and role. We hold **cushion and man/zone coverage** fixed, and a measure must be positive with p < 0.01.
+
+## III. Link 1: What Carries Over
+
+**Single Combine reps measure speed, not bursts.** A receiver's two 40s agree on top speed (r = 0.89) but not on early acceleration (r ≈ 0; Figure 2). At 10 Hz, the first second of a sprint spans only a few frames, too coarse to separate NFL-caliber athletes in one rep. Averaged over many NFL reps, the same skills become stable traits (Figure 3).
 
 ![Two 40-yard dashes](../outputs/fig2_forty_test_retest.png)
 
@@ -41,53 +45,62 @@ The first question reshaped the project. From a single Combine rep, early accele
 
 ![Reliability](../outputs/fig3_reliability.png)
 
-*Figure 3. Reliability of each measure: one Combine rep (grey), the average of Combine route drills (light blue), and NFL games (dark blue, 45 receivers with 40+ cuts).*
+*Figure 3. Reliability of each measure: one Combine rep, the average of Combine route drills, and NFL games.*
 
-## III. Results
+**Speed carries over, and tracking sees more than the stopwatch.** Receivers who were faster at the Combine are faster on NFL GO routes (r = 0.42; all routes r = 0.50; Figure 4). NFL game speed is itself a stable trait (0.88). Tracking top speed predicts game speed **beyond the stopwatch 40** (partial r = 0.31, p = 0.017), so it adds information the 40 time misses.
 
-**Only NFL games measure the Second Burst reliably.** At 10 frames per second, the first-second burst spans about five frames, too coarse to separate NFL-caliber athletes in one rep (Figure 2). Averaging the Combine route drills does not help: Combine Second Burst reliability is −0.16. Over many NFL cuts the noise cancels out, and the Second Burst reaches 0.72 and speed kept 0.77 (Figure 3).
+![Combine vs game speed](../outputs/fig_combine_vs_game_speed.png)
 
-**The Combine tests a different cut.** The Combine's hard-cut drills (comeback, curl, slot strike) are near-stops: receivers keep a median of 25% of their speed, and 85% of those cuts fall below 40%. In NFL games, receivers round their IN and OUT breaks, keeping a median of 78%; only one cut in six is a near-stop (Figure 4).
+*Figure 4. Combine top speed (40-yard dash, tracking) and NFL top speed on GO routes.*
 
-![Speed kept](../outputs/fig4_speed_kept_combine_vs_nfl.png)
+**Size carries over as less separation.** Heavier receivers get less separation (r = −0.49 in our first pass). We checked whether that reflects their role. Using all thrown plays, we built *expected separation* from route, alignment, coverage, cushion, motion, formation, and down and distance, which explain 25% of separation. Each receiver's average **separation over expected** is a stable trait (0.72). Weight still predicts it (r = −0.52, n = 68), and so does height (−0.43); both survive a multiple-comparison adjustment. Weight holds after accounting for the 40 (partial r = −0.49). Bigger receivers don't run more GO routes (r = −0.10). **It is size, not role or speed** (Figure 5).
 
-*Figure 4. Speed kept through the cut in Combine hard-cut drills, Combine rounded drills, and NFL IN/OUT routes.*
+![Weight vs separation over expected](../outputs/fig_weight_vs_soe.png)
 
-**Speed through the cut and burst out of it are separate abilities.** Across receivers, the two are only weakly related (r = −0.21), so a receiver can be strong at one and average at the other (Figure 5).
+*Figure 5. Combine weight and separation, before and after adjusting for the play situation.*
 
-![Player map](../outputs/fig5_player_map.png)
+**Movement skills don't carry over.** Every movement measure failed the carry-over test (Table 1). For get-off, the Combine version is reliable when its roughly ten starts are averaged (0.60), and the NFL version is very stable (0.94), yet the two don't match (r = −0.18). These are two reliable measures of **different skills**: a start from a stance with nobody in front isn't a release against a defender. Cuts differ too. The Combine's hard-cut drills are near-stops, where receivers keep 25% of their speed, while NFL receivers round their breaks and keep 78% (Figure 6).
 
-*Figure 5. Each receiver's speed kept (x) and Second Burst (y) on NFL IN/OUT routes.*
+![Combine cut vs game cut](../outputs/combine_vs_game_route.gif)
 
-**The Combine can't see the Second Burst.** None of the 14 Combine measures, traditional or tracking-based, is related to the NFL Second Burst (all |r| ≤ 0.23, none surviving a multiple-comparison adjustment; Figure 6). Prediction confirms it: in leave-one-out tests, models using traditional results, tracking measures, or both predict the Second Burst *worse* than guessing the average (R² = −0.05, −0.11, −0.05; Figure 7). Only two relationships survive the adjustment. Heavier receivers create less separation at the throw (r = −0.49), likely reflecting role, since bigger receivers often play outside on contested routes. Receivers with slower 10-yard splits keep more of their speed through NFL cuts (r = +0.41), perhaps because faster receivers reach the break with more speed to shed.
+*Figure 6. Jalin Hyatt's Combine curl drill and an NFL IN route, each the rep closest to the typical speed kept: 24% at the Combine (typical 25%) and 78% in the game (typical 78%).*
 
-![Heatmap](../outputs/fig6_combine_vs_nfl_heatmap.png)
+## IV. Link 2: What Wins Routes
 
-*Figure 6. Correlation of every Combine measure with every NFL cut measure. \* = survives the multiple-comparison adjustment.*
+We tested each NFL movement within-player: was a receiver more open when he moved better than his own usual on that route? Several looked like winners at first. Getting off the line faster than usual added 0.18 yards of separation per standard deviation (p < 0.0001), and cleaner routes also looked better.
 
-![Prediction test](../outputs/fig7_prediction_test.png)
+**The defender's alignment explains those wins.** When the defender plays off, the receiver releases more freely (get-off vs cushion, r = 0.29) *and* starts with more space. Each yard of cushion adds about 0.10 yards of separation at the throw. Once cushion and coverage are held fixed, **no receiver movement measure passes** (Table 1; Figure 7). Get-off falls to −0.02 (p = 0.30). Route precision flips sign (+0.03, p = 0.06). Top speed is +0.05 (p = 0.02), short of our threshold. The Second Burst never won plays, even before controls (r = −0.04).
 
-*Figure 7. Leave-one-out prediction accuracy of NFL cut measures from Combine data. Below zero is worse than guessing the average.*
+![Cushion explains the wins](../outputs/fig_cushion_controls.png)
 
-## IV. Scouting Applications
+*Figure 7. Effect of moving better than one's own usual on separation, before and after holding cushion and coverage fixed.*
 
-**The draft didn't reward the Second Burst either.** Its relationship with draft position is weak (r = 0.23 among drafted receivers), and the highest Second Bursts belong to mid-to-late picks and an undrafted receiver: Luke McCaffrey, Isaac TeSlaa, Jaylin Noel, Chimere Dike, Tez Johnson, and Malik Heath. Several first-round picks, including Jaxon Smith-Njigba, Brian Thomas Jr., and Rome Odunze, sit below the median (Figure 8).
+**Table 1. Every measure, both links.**
 
-![Draft position](../outputs/fig8_draft_vs_second_burst.png)
+| Measure | Combine reliability | Combine → NFL | Wins routes? (same WR, same route, cushion & coverage fixed) |
+|---|---|---|---|
+| Top speed | 0.89 | ✅ r = 0.42 | ❌ +0.05 yd/SD (p = 0.02) |
+| Weight | measured | ✅ r = −0.52 (sep. over expected) | — (trait, not a play) |
+| Get-off | 0.60 | ❌ r = −0.18 | ❌ −0.02 yd/SD (p = 0.30) |
+| Yards after the break | 0.50 | ❌ r = −0.06 | ❌ −0.06 yd/SD (p = 0.58)* |
+| Second Burst | ≈ 0 single rep | ❌ \|r\| ≤ 0.23 | ❌ r = −0.04 (before controls) |
+| Route precision | 0.16 | ❌ r = −0.04 | ❌ +0.03 yd/SD (p = 0.06) |
 
-*Figure 8. Draft position and NFL Second Burst. Undrafted receivers are shown on the right.*
+*\*Only 619 plays met the strict timing rule; inconclusive.*
 
-**But a high Second Burst is not the same as production.** It is unrelated to yards per route run (r = −0.09): some of the most productive rookies have below-average Second Bursts. The Second Burst describes *how* a receiver wins, not *how much*. For teams, that suggests three uses:
+**Separation isn't production either.** Across receivers, separation over expected is unrelated to yards per route run (r = 0.00). Big receivers separate less yet produce the same yards per route (r = 0.01). They don't make it up with contested catches: on throws with under a yard of separation, heavier receivers caught 25% versus 32% for lighter ones. How they produce remains open.
 
-1. **Trust the right Combine numbers.** Top speed from one tracked rep is reliable; short bursts are not, and should not be read from single reps.
-2. **Evaluate cutting from many game reps.** The Combine's hard-cut drills don't resemble the rounded breaks receivers run on Sundays. A receiver's Second Burst and speed kept can be measured from college or NFL tracking over dozens of cuts.
-3. **Use the Second Burst for role fit.** A receiver who re-accelerates hard may suit routes that need a burst after the break; one who keeps his speed may suit routes that reward a smooth, rounded break.
+**One lead.** Across receivers, those whose routes differ *more* from the league-average path get more separation (r = 0.34) and more yards per route (r = 0.33). It is the only receiver movement measure tied to production. It likely mixes skill (adjusting routes, sharper breaks) with role (top receivers get option routes and varied depths), and separating the two needs defender tracking.
 
-## V. Limitations and Conclusion
+## V. Scouting Applications
 
-Our sample is limited to 61 rookies with at least 20 NFL cuts, and the 2025 class has only one season. Without defender or ball tracking, we cannot measure separation at the moment of the cut, only when the pass is thrown. We study IN and OUT routes only, and a receiver's Second Burst may partly reflect his role and scheme. Finally, we compare receivers' averages; a play-level analysis could test whether a stronger burst on a given play wins that play.
+1. **Trust what carries over, but know what it is.** Tracking top speed and size reliably describe how a receiver will move in games, and tracking speed adds information beyond the 40. Neither predicts who wins routes or who produces, so neither deserves a premium on its own.
+2. **Don't read bursts from one rep.** Early acceleration and route precision from a single Combine rep are noise. Any Combine movement measure should average many reps; about ten starts made get-off reliable.
+3. **Test receivers against a defender.** Even reliable Combine movements don't match their game versions, and in games the defender's alignment drives separation. Drills with a press defender, and breaks run at game speed against coverage, would measure the battle that decides routes.
+4. **Judge rookies with defensive context.** A receiver who "gets open" against soft cushions may not be winning. Separation should be judged against the coverage he faced, as our separation-over-expected does.
 
-The Second Burst is real: a stable, measurable trait that separates receivers in NFL games. But neither the Combine's stopwatch nor its tracking can see it, because single reps are too noisy and its drills ask for a different kind of cut. To know how a receiver comes out of his breaks, teams have to watch him do it, many times, on the field.
+## VI. Limitations and Conclusion
 
----
-*Code: [public Kaggle notebook link, to be added]*
+Our sample is 106 rookies, with 61–69 having enough NFL reps for player-level tests, and the 2025 class has one season. Without defender or ball tracking, we cannot see the receiver-defender battle directly; cushion is only its pre-snap snapshot. Separation is measured only at the throw. Route templates mix routes called at different depths.
+
+The Combine measures what carries over, speed and size, but not what wins. The movement skills we tested don't carry over from the Combine to games, and in games the defender's alignment explains separation better than anything the receiver does alone. To scout what wins routes, the Combine has to put a defender across from the receiver.
